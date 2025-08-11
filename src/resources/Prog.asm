@@ -1,11 +1,19 @@
 // This is a test file
 @0
-D=A // Test for whitespace
+(BAZ)
+// eat me
+@foo
+@BAZ
+@bar
+ADM = D|A
+0;JMP
+D=A; JGT // Test for whitespace
 @1
-M= D
+M= D ; JMP
+(BAR)
 //
 
 
 // Another test
 @2
-M=A
+M=A;JEQ
