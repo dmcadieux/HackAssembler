@@ -46,7 +46,6 @@ public class Main {
                     }
 
                     // Parse code here
-                    String binInst;
                     int address;
 
                     if (parser.instructionType().equals(Parser.Type.A_INSTRUCTION)) {

@@ -76,24 +76,6 @@ public final class Code {
 
     private Code() {}
 
-    public String addrDec2Bin(int n) {
-
-        if (n > 32767) {
-            throw new IllegalStateException("Overflow. Address range is 0-32767");
-        }
-
-        StringBuilder to16BitBinary = new StringBuilder(16);
-        for (int i = 15; i >= 0; i--) {
-            int k = n >> i;
-            if ((k & 1) > 0) {
-                to16BitBinary.append('1');
-            } else {
-                to16BitBinary.append('0');
-            }
-        }
-        return to16BitBinary.toString();
-    }
-
     public static String create16BitAddress(int a) {
         if (a < 0 || a > 32767) {
             throw new IllegalArgumentException("Address value is out of range");

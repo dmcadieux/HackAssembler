@@ -78,7 +78,7 @@ public class Parser {
 
     public String jump() {
         int jLimit = inst.indexOf(';');
-        return (jLimit > 0) ? inst.substring(jLimit + 1, inst.length()) : null; // If ; symbol is at index 0, invalid c instruction
+        return (jLimit > 0) ? inst.substring(jLimit + 1) : null; // If ; symbol is at index 0, invalid c instruction
     }
 
     public String symbol() {
