@@ -49,10 +49,18 @@ public final class Code {
         DEST.put("M", "001");
         DEST.put("D", "010");
         DEST.put("DM", "011");
+        DEST.put("MD", "011");
         DEST.put("A", "100");
         DEST.put("AM", "101");
+        DEST.put("MA", "101");
         DEST.put("AD", "110");
+        DEST.put("DA", "110");
         DEST.put("ADM", "111");
+        DEST.put("AMD", "111");
+        DEST.put("DAM", "111");
+        DEST.put("DMA", "111");
+        DEST.put("MAD", "111");
+        DEST.put("MDA", "111");
 
         // JUMP
         JUMP.put(null, "000");

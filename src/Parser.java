@@ -3,23 +3,38 @@ public class Parser {
     private String inst;
     private Type type;
 
-    public enum Type { A_INSTRUCTION, C_INSTRUCTION, L_INSTRUCTION }
+    public enum Type { A_INSTRUCTION, C_INSTRUCTION, L_INSTRUCTION, NONE }
 
     public Parser(String inst) {
         this.inst = inst;
 
-        if (inst.isEmpty()) {
-            type = null;
-        } else if (inst.charAt(0) == '@') {
-            type = Type.A_INSTRUCTION;
-        } else if (inst.charAt(0) == '(' && inst.charAt(inst.length() - 1) == ')') {
-            type = Type.L_INSTRUCTION;
+        this.inst = stripLine(inst);
+
+        if (this.inst == null) {
+            this.type = Type.NONE;
+        } else if (this.inst.isEmpty()) {
+            this.type = Type.NONE;
+        } else if (this.inst.charAt(0) == '@') {
+            this.type = Type.A_INSTRUCTION;
+        } else if (this.inst.charAt(0) == '(' && this.inst.charAt(this.inst.length() - 1) == ')') {
+            this.type = Type.L_INSTRUCTION;
+        } else if (this.inst.charAt(0) == '(' && this.inst.charAt(this.inst.length() - 1) != ')') {
+            this.type = Type.NONE;
+        } else if (this.inst.indexOf("=") >= 0 || this.inst.indexOf(";") >= 0) {
+            this.type = Type.C_INSTRUCTION;
         } else {
-            type = Type.C_INSTRUCTION;
+            this.type = Type.NONE;
         }
     }
 
-    public String stripLine(String line) {
+    public String getInstruction() {
+        if (this.inst == null) {
+            return null;
+        }
+        return this.inst;
+    }
+
+    private String stripLine(String line) {
         line = line.trim();
 
         int commentIndex = line.indexOf("//");

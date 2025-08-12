@@ -17,9 +17,7 @@ public class Main {
                 while ((line = reader1.readLine()) != null) {
                     Parser parser1 = new Parser(line);
 
-                    line = parser1.stripLine(line);
-
-                    if (line == null) {
+                    if (parser1.getInstruction() == null || parser1.getInstruction().isEmpty()) {
                         continue;
                     } else if (parser1.instructionType().equals(Parser.Type.L_INSTRUCTION)) {
                         SymbolTable.addLabel(parser1.symbol(), pc);
@@ -39,14 +37,11 @@ public class Main {
                 pc = 0;
                 while ((line = reader2.readLine()) != null) {
 
-
                     // This part fucks up because it determines the type in the constructor before stripping. Fix this by stripping whitespace before determining type
 
                     Parser parser = new Parser(line);
 
-                    // Strips comments and whitespace
-                    line = parser.stripLine(line);
-                    if (line == null) {
+                    if (parser.getInstruction() == null || parser.getInstruction().isEmpty()) {
                         continue;
                     }
 
