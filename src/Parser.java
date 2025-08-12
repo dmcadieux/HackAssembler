@@ -20,7 +20,7 @@ public class Parser {
             this.type = Type.L_INSTRUCTION;
         } else if (this.inst.charAt(0) == '(' && this.inst.charAt(this.inst.length() - 1) != ')') {
             this.type = Type.NONE;
-        } else if (this.inst.indexOf("=") >= 0 || this.inst.indexOf(";") >= 0) {
+        } else if (this.inst.contains("=") || this.inst.contains(";")) {
             this.type = Type.C_INSTRUCTION;
         } else {
             this.type = Type.NONE;
